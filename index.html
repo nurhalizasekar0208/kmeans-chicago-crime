@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Kriminalitas Chicago - Kelompok 8</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            height: 100vh;
+            background-color: #f4f4f9;
+        }
+
+        /* Sidebar Kiri (Info Kelompok) */
+        .sidebar {
+            width: 300px;
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0; /* Mencegah sidebar mengecil */
+        }
+
+        .sidebar h2 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            color: #ecf0f1;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+
+        .sidebar h3 {
+            font-size: 14px;
+            color: #bdc3c7;
+            margin-top: 0;
+            font-weight: normal;
+        }
+
+        .team-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .team-list li {
+            margin-bottom: 10px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .team-list li::before {
+            content: "👤";
+            margin-right: 10px;
+        }
+
+        .info-box {
+            background-color: #34495e;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .legend {
+            margin-top: auto; /* Taruh di bawah */
+            background-color: white;
+            color: #333;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        /* Area Utama (Peta) */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%; /* Pastikan tinggi penuh */
+        }
+
+        .header {
+            background-color: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: #2c3e50;
+        }
+
+        .iframe-container {
+            flex-grow: 1;
+            border: none;
+            width: 100%;
+            height: 100%; /* Pastikan iframe mengisi sisa ruang */
+        }
+
+        /* Tombol Link (Opsional) */
+        .btn-link {
+            text-decoration: none;
+            background-color: #e74c3c;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .btn-link:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>UAS KECERDASAN BUATAN</h2>
+        <h3>Kelompok 8 - Teknik Informatika</h3>
+
+        <ul class="team-list">
+            <li>Najwa Febrianti Azzahra</li>
+            <li>Nurhaliza Sekar Kinarsih</li>
+            <li>Fara Isatul Aini</li>
+        </ul>
+
+        <div class="info-box">
+            <strong>Tentang Proyek:</strong><br>
+            Implementasi algoritma <em>K-Means Clustering</em> untuk memetakan daerah rawan kriminalitas di Chicago (Data: 2023-2024).
+            <br><br>
+            <strong>Metode:</strong><br>
+            Elbow Method (K=3) & Euclidean Distance.
+        </div>
+
+        <div class="legend">
+            <strong>Legenda Peta:</strong>
+            
+            <div class="legend-item">
+                <span class="dot" style="background-color: red;"></span>
+                Klaster 1 (Utara - Theft)
+            </div>
+
+            <div class="legend-item">
+                <span class="dot" style="background-color: green;"></span>
+                Klaster 2 (Pusat - Theft)
+            </div>
+
+            <div class="legend-item">
+                <span class="dot" style="background-color: orange;"></span>
+                Klaster 0 (Selatan - Battery)
+            </div>
+
+            <div class="legend-item">
+                <span class="dot" style="background-color: black;"></span>
+                ★ Pusat Klaster (Centroid)
+            </div>
+        </div>
+        
+    </div> <div class="main-content">
+        <div class="header">
+            <h1>Analisis Spasial Kriminalitas Chicago</h1>
+            <a href="https://data.cityofchicago.org/" target="_blank" class="btn-link">Sumber Data</a>
+        </div>
+        
+        <iframe src="Peta_Kriminalitas_Chicago_2024.html" class="iframe-container" title="Peta Kriminalitas"></iframe>
+    </div> </body>
+</html>
